@@ -15,7 +15,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // Solutions now live under Services
-    return [{ source: "/solutions", destination: "/services#solutions", permanent: true }];
+    return [
+      { source: "/solutions", destination: "/services#solutions", permanent: true },
+      // The sample-concept Work page is replaced by the real portfolio
+      { source: "/work", destination: "/portfolio", permanent: true },
+    ];
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

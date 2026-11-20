@@ -11,7 +11,7 @@ import { photos } from "@/content/images";
 import { AwardBadge, TeamCard } from "@/components/SocialProof";
 import { TechSlider } from "@/components/TechSlider";
 import { Testimonials } from "@/components/Testimonials";
-import { WorkCard } from "@/components/WorkCard";
+import { PhoneFrame } from "@/components/Portfolio";
 import { awards, testimonials } from "@/content/social-proof";
 import { team } from "@/content/team";
 import { ArrowMark } from "@/components/ui/ArrowMark";
@@ -21,7 +21,7 @@ import { industries } from "@/content/industries";
 import { inventoryFeatures, inventoryProduct } from "@/content/products";
 import { deliveryProcess, homeFaqs } from "@/content/services";
 import { site } from "@/content/site";
-import { work } from "@/content/work";
+import { projects } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = {
@@ -329,48 +329,66 @@ export default function HomePage() {
       </Section>
 
       {/* 7 — Industries */}
-      <Section tone="dark" labelledBy="industries-title">
-        <FloatingArrows count={4} />
+      <Section tone="light" labelledBy="industries-title">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
-            dark
             id="industries-title"
             eyebrow="Industries"
             title="Software for the way your sector works."
             lede="Our services apply across industries that run on processes, data and customer relationships. These are some of the sectors we can support."
           />
-          <div data-reveal><TextLink href="/industries" dark>Explore industries</TextLink></div>
+          <div data-reveal><TextLink href="/industries">Explore industries</TextLink></div>
         </div>
         <div className="mt-14">
           <CapabilityGrid
-            dark
             columns={4}
             items={industries.map((i) => ({ title: i.title, body: i.body }))}
             tail={
               <div className="flex h-full flex-col">
-                <p className="text-lg font-semibold text-white">Don&apos;t see your sector?</p>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-dark">Tell us how your business works and we&apos;ll be straightforward about how we can help.</p>
-                <div className="mt-auto pt-6"><TextLink href="/contact" dark>Talk to us</TextLink></div>
+                <p className="text-lg font-semibold text-forest-900">Don&apos;t see your sector?</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">Tell us how your business works and we&apos;ll be straightforward about how we can help.</p>
+                <div className="mt-auto pt-6"><TextLink href="/contact">Talk to us</TextLink></div>
               </div>
             }
           />
         </div>
       </Section>
 
-      {/* 8 — Work */}
-      <Section tone="light" labelledBy="work-title">
+      {/* 8 — Portfolio */}
+      <Section tone="dark" labelledBy="work-title">
+        <FloatingArrows count={4} />
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
+            dark
             id="work-title"
-            eyebrow="Work"
-            title="The kind of products we build."
-            lede="The examples below are sample concepts that illustrate typical engagements. Verified client case studies will be published here with permission."
+            eyebrow="Portfolio"
+            title="Apps from our showcase."
+            lede="Healthcare, logistics, food delivery and more: a selection of mobile app interfaces from the Anovate System showcase."
           />
-          <div data-reveal><TextLink href="/work">View work</TextLink></div>
+          <div data-reveal><TextLink href="/portfolio" dark>View full portfolio</TextLink></div>
         </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {work.map((w) => <WorkCard key={w.slug} item={w} />)}
-        </div>
+        <ul className="mt-14 grid gap-6 md:grid-cols-3">
+          {projects.slice(0, 3).map((p, i) => (
+            <li key={p.slug} data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
+              <Link href={`/portfolio#${p.slug}`} className="group hover-lift flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-white/10 bg-forest-950/60 hover:border-mint-400/40">
+                <div className="relative flex h-80 items-end justify-center gap-3 overflow-hidden bg-gradient-to-b from-forest-850 to-forest-950 px-6 pt-8">
+                  {p.screens.slice(0, 2).map((sc, k) => (
+                    <PhoneFrame
+                      key={sc.src}
+                      screen={sc}
+                      className={`w-36 translate-y-10 transition-transform duration-700 group-hover:translate-y-4 ${k ? "hidden sm:block lg:hidden xl:block" : ""}`}
+                    />
+                  ))}
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-mint-400">{p.category}</span>
+                  <h3 className="mt-2 text-xl font-semibold text-white">{p.name}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-dark">{p.summary}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* Testimonials */}

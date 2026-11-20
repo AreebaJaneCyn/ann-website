@@ -65,6 +65,7 @@ export const mainNav: NavGroup[] = [
       { label: "All SaaS Products", href: "/products", description: "Our subscription software portfolio" },
     ],
   },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
   { label: "Insights", href: "/insights" },
@@ -95,7 +96,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     links: [
       { label: "About Us", href: "/about" },
       { label: "Industries", href: "/industries" },
-      { label: "Work", href: "/work" },
+      { label: "Portfolio", href: "/portfolio" },
       { label: "Insights", href: "/insights" },
       { label: "Contact", href: "/contact" },
     ],
