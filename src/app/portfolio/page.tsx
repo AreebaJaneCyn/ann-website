@@ -37,7 +37,7 @@ export default function PortfolioPage() {
         actions={
           <>
             <ButtonLink href="#projects" size="lg">Explore Projects</ButtonLink>
-            <ButtonLink href="#dojodo" variant="secondary" size="lg">Try a Live Prototype</ButtonLink>
+            <ButtonLink href={`#${prototypes[0].slug}`} variant="secondary" size="lg">Try the Live Prototype</ButtonLink>
           </>
         }
         aside={

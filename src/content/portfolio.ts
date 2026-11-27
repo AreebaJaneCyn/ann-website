@@ -141,14 +141,14 @@ export const allScreens = projects.flatMap((p) => p.screens.map((sc) => ({ ...sc
 export type Prototype = { slug: string; name: string; summary: string; figmaUrl: string; embedUrl: string };
 
 const figmaEmbed = (fileKey: string, name: string, nodeId: string) =>
-  `https://embed.figma.com/proto/${fileKey}/${name}?node-id=${nodeId}&embed-host=anovate-system&scaling=scale-down&content-scaling=fixed`;
+  `https://embed.figma.com/proto/${fileKey}/${name}?node-id=${nodeId}&embed-host=anovate-system`; // no scaling override: uses the prototype's own Figma settings
 
 export const prototypes: Prototype[] = [
   {
-    slug: "dojodo",
-    name: "Dojodo",
-    summary: "Click through the live Dojodo prototype: tap, swipe and navigate the screens just as a user would in the finished product.",
-    figmaUrl: "https://www.figma.com/proto/DhwylkDe92Pe6gpiml1xW2/Dojodo?node-id=0-1",
-    embedUrl: figmaEmbed("DhwylkDe92Pe6gpiml1xW2", "Dojodo", "0-1"),
+    slug: "showcase-prototype",
+    name: "Anovate Showcase",
+    summary: "Click through our showcase as a live Figma prototype: tap, swipe and move between the app screens just as a user would.",
+    figmaUrl: "https://www.figma.com/proto/5eCWxZY2aJcykieeuBvQg2/Anovate---Showcase?node-id=0-1",
+    embedUrl: figmaEmbed("5eCWxZY2aJcykieeuBvQg2", "Anovate---Showcase", "0-1"),
   },
 ];
