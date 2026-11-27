@@ -5,7 +5,8 @@ import { PhoneFrame, ProjectList, ShowcaseScroller } from "@/components/Portfoli
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { allScreens, categories, projects } from "@/content/portfolio";
+import { allScreens, categories, projects, prototypes } from "@/content/portfolio";
+import { PrototypeEmbed } from "@/components/PrototypeEmbed";
 import { site } from "@/content/site";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
@@ -36,7 +37,7 @@ export default function PortfolioPage() {
         actions={
           <>
             <ButtonLink href="#projects" size="lg">Explore Projects</ButtonLink>
-            <ButtonLink href="/contact?interest=mobile-app" variant="secondary" size="lg">{site.cta.project}</ButtonLink>
+            <ButtonLink href="#dojodo" variant="secondary" size="lg">Try a Live Prototype</ButtonLink>
           </>
         }
         aside={
@@ -47,6 +48,22 @@ export default function PortfolioPage() {
           </div>
         }
       />
+
+      {/* Interactive prototypes */}
+      {prototypes.map((proto) => (
+        <section key={proto.slug} id={proto.slug} aria-labelledby={`${proto.slug}-title`} className="relative isolate scroll-mt-24 overflow-hidden bg-forest-900 py-20 text-white sm:py-24">
+          <FloatingArrows count={4} />
+          <div className="container-x">
+            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+              <SectionHeading dark id={`${proto.slug}-title`} eyebrow="Interactive prototype" title={proto.name} lede={proto.summary} />
+              <span data-reveal className="inline-flex w-fit items-center gap-2 rounded-full border border-mint-400/30 bg-mint-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-mint-300">
+                <span className="animate-pulse-ring size-2 rounded-full bg-mint-400" /> Live Figma prototype
+              </span>
+            </div>
+            <div data-reveal className="mt-12"><PrototypeEmbed proto={proto} /></div>
+          </div>
+        </section>
+      ))}
 
       {/* Full showcase strip */}
       <section aria-labelledby="showcase-title" className="relative isolate overflow-hidden bg-forest-950 py-20 text-white sm:py-24">

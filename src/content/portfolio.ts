@@ -133,3 +133,22 @@ export const projects: Project[] = [
 
 export const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
 export const allScreens = projects.flatMap((p) => p.screens.map((sc) => ({ ...sc, project: p.name, slug: p.slug })));
+
+/**
+ * Interactive Figma prototypes, embedded with Figma's official embed player.
+ * The Figma file must be shared as "Anyone with the link can view" for the embed to load.
+ */
+export type Prototype = { slug: string; name: string; summary: string; figmaUrl: string; embedUrl: string };
+
+const figmaEmbed = (fileKey: string, name: string, nodeId: string) =>
+  `https://embed.figma.com/proto/${fileKey}/${name}?node-id=${nodeId}&embed-host=anovate-system&scaling=scale-down&content-scaling=fixed`;
+
+export const prototypes: Prototype[] = [
+  {
+    slug: "dojodo",
+    name: "Dojodo",
+    summary: "Click through the live Dojodo prototype: tap, swipe and navigate the screens just as a user would in the finished product.",
+    figmaUrl: "https://www.figma.com/proto/DhwylkDe92Pe6gpiml1xW2/Dojodo?node-id=0-1",
+    embedUrl: figmaEmbed("DhwylkDe92Pe6gpiml1xW2", "Dojodo", "0-1"),
+  },
+];
