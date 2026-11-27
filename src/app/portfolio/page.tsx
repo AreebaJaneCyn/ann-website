@@ -1,12 +1,11 @@
 import { CTABand } from "@/components/CTABand";
-import { FloatingArrows } from "@/components/Illustrations";
 import { PageHero } from "@/components/PageHero";
-import { PhoneFrame, ProjectList, ShowcaseScroller } from "@/components/Portfolio";
+import { PhoneFrame, ProjectList } from "@/components/Portfolio";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { allScreens, categories, projects, prototypes } from "@/content/portfolio";
-import { PrototypeEmbed } from "@/components/PrototypeEmbed";
+import { categories, projects } from "@/content/portfolio";
+import { ShowcaseCanvas } from "@/components/ShowcaseCanvas";
 import { site } from "@/content/site";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
@@ -37,7 +36,7 @@ export default function PortfolioPage() {
         actions={
           <>
             <ButtonLink href="#projects" size="lg">Explore Projects</ButtonLink>
-            <ButtonLink href={`#${prototypes[0].slug}`} variant="secondary" size="lg">Try the Live Prototype</ButtonLink>
+            <ButtonLink href="#showcase" variant="secondary" size="lg">See the Showcase</ButtonLink>
           </>
         }
         aside={
@@ -49,35 +48,17 @@ export default function PortfolioPage() {
         }
       />
 
-      {/* Interactive prototypes */}
-      {prototypes.map((proto) => (
-        <section key={proto.slug} id={proto.slug} aria-labelledby={`${proto.slug}-title`} className="relative isolate scroll-mt-24 overflow-hidden bg-forest-900 py-20 text-white sm:py-24">
-          <FloatingArrows count={4} />
-          <div className="container-x">
-            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-              <SectionHeading dark id={`${proto.slug}-title`} eyebrow="Interactive prototype" title={proto.name} lede={proto.summary} />
-              <span data-reveal className="inline-flex w-fit items-center gap-2 rounded-full border border-mint-400/30 bg-mint-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-mint-300">
-                <span className="animate-pulse-ring size-2 rounded-full bg-mint-400" /> Live Figma prototype
-              </span>
-            </div>
-            <div data-reveal className="mt-12"><PrototypeEmbed proto={proto} /></div>
-          </div>
-        </section>
-      ))}
-
-      {/* Full showcase strip */}
-      <section aria-labelledby="showcase-title" className="relative isolate overflow-hidden bg-forest-950 py-20 text-white sm:py-24">
-        <FloatingArrows count={5} />
+      {/* Showcase: native rebuild of the Anovate Showcase Figma prototype */}
+      <section id="showcase" aria-labelledby="showcase-title" className="on-light scroll-mt-24 bg-paper py-20 sm:py-24">
         <div className="container-x">
           <SectionHeading
-            dark
             id="showcase-title"
             eyebrow="Showcase"
-            title="Every screen, in one scroll"
-            lede="Scroll, swipe or drag to browse. Select any screen to jump to its project."
+            title="Every app, in one living wall"
+            lede="Hover over any phone to see the app come to life inside it. On touch screens, tap a phone."
           />
+          <div data-reveal className="mt-12"><ShowcaseCanvas /></div>
         </div>
-        <div className="mt-12"><ShowcaseScroller screens={allScreens} /></div>
       </section>
 
       {/* Projects */}

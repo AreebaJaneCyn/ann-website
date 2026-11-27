@@ -132,23 +132,4 @@ export const projects: Project[] = [
 ];
 
 export const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
-export const allScreens = projects.flatMap((p) => p.screens.map((sc) => ({ ...sc, project: p.name, slug: p.slug })));
 
-/**
- * Interactive Figma prototypes, embedded with Figma's official embed player.
- * The Figma file must be shared as "Anyone with the link can view" for the embed to load.
- */
-export type Prototype = { slug: string; name: string; summary: string; figmaUrl: string; embedUrl: string };
-
-const figmaEmbed = (fileKey: string, name: string, nodeId: string) =>
-  `https://embed.figma.com/proto/${fileKey}/${name}?node-id=${nodeId}&embed-host=anovate-system`; // no scaling override: uses the prototype's own Figma settings
-
-export const prototypes: Prototype[] = [
-  {
-    slug: "showcase-prototype",
-    name: "Anovate Showcase",
-    summary: "Click through our showcase as a live Figma prototype: tap, swipe and move between the app screens just as a user would.",
-    figmaUrl: "https://www.figma.com/proto/5eCWxZY2aJcykieeuBvQg2/Anovate---Showcase?node-id=0-1",
-    embedUrl: figmaEmbed("5eCWxZY2aJcykieeuBvQg2", "Anovate---Showcase", "0-1"),
-  },
-];

@@ -297,3 +297,47 @@ h1, h2, h3, h4, h5, h6 { text-transform: capitalize; }
   .swap-b { opacity: 1; transform: none; }
 }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08) translate3d(-1%, -1%, 0); } }
+
+/* ---------- Showcase canvas (native rebuild of the Figma prototype) ---------- */
+.sc-wrap { container-type: inline-size; }
+.sc-stage {
+  /* 1 Figma design unit on the 1440px frame */
+  --u: calc(100cqw / 1440);
+  --ox: 0;
+  position: relative;
+  overflow: hidden;
+  height: calc(1700 * var(--u));
+  border-radius: var(--radius-xl);
+}
+/* Narrow screens: crop the side margins so the phones are larger */
+@container (max-width: 720px) {
+  .sc-stage { --u: calc(100cqw / 1290); --ox: -75.5; height: calc(2100 * var(--u)); }
+}
+/* Soft fade at the top and bottom edges, like a window onto an endless wall of apps */
+.sc-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #d7ffed 0%, transparent 9%, transparent 91%, #d7ffed 100%);
+}
+@keyframes sc-glide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(var(--loop) * -1), 0); } }
+.sc-track { animation: sc-glide var(--dur) linear infinite; will-change: transform; }
+.sc-down { animation-direction: reverse; }
+.sc-col:hover .sc-track, .sc-col:focus-within .sc-track { animation-play-state: paused; }
+
+/* Two-state card: key screen <-> iPhone mockup (Figma: dissolve, 1.25s) */
+.sc-card { cursor: pointer; }
+.sc-key, .sc-device { transition: opacity 1.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.sc-device { opacity: 0; }
+.sc-card[data-flipped] .sc-key, .sc-card:focus-visible .sc-key { opacity: 0; }
+.sc-card[data-flipped] .sc-device, .sc-card:focus-visible .sc-device { opacity: 1; }
+@media (hover: hover) {
+  .sc-card:hover .sc-key { opacity: 0; }
+  .sc-card:hover .sc-device { opacity: 1; }
+}
+.sc-card:focus-visible { outline: 2px solid var(--color-forest-700); outline-offset: 6px; border-radius: 48px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-track { animation: none; }
+}
